@@ -2,11 +2,6 @@
 Dashboard Gempa Bumi Global (Final Project UAS)
 Sumber data: USGS Earthquake Hazards Program (GeoJSON Feed, REST API publik)
 Teknologi: Python, Pandas, Streamlit, Plotly, HTML/CSS
-
-Versi gabungan:
-- Isi & fitur interaktif : dari app_gempa_v3.py (menu, peta 3 mode, analisis, mitigasi)
-- Tema & warna           : dari app.py (palet biru-hijau, tampilan terang)
-- Data Kejadian Gempa    : pagination 15 baris per halaman
 """
 
 from html import escape
@@ -16,9 +11,7 @@ import plotly.express as px
 import requests
 import streamlit as st
 
-# ================================================================
-# 1. KONFIGURASI HALAMAN DAN PALET WARNA
-# ================================================================
+#1. KONFIGURASI HALAMAN DAN PALET WARNA
 st.set_page_config(
     page_title="Earthquake Monitoring | Dashboard Gempa Bumi Global",
     page_icon="🌍",
@@ -360,10 +353,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-
-# ================================================================
-# 2. EKSTRAKSI DAN PEMBERSIHAN DATA USGS
-# ================================================================
+#2. EKSTRAKSI DAN PEMBERSIHAN DATA USGS
 BASE_URL = (
     "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/{}.geojson"
 )
@@ -471,11 +461,8 @@ def rapikan(fig):
         title=dict(x=0.03, xanchor="left"),
     )
     return fig
-
-
-# ================================================================
-# MENU NAVIGASI
-# ================================================================
+    
+#MENU NAVIGASI
 st.sidebar.markdown("## 🧭 Menu")
 menu = st.sidebar.radio(
     "Pilih halaman",
@@ -484,9 +471,7 @@ menu = st.sidebar.radio(
 )
 st.sidebar.markdown("---")
 
-# ================================================================
-# 3. SIDEBAR DAN FILTER INTERAKTIF
-# ================================================================
+#3. SIDEBAR DAN FILTER INTERAKTIF
 st.sidebar.markdown("## 🌿 Pengaturan Dashboard")
 st.sidebar.caption("Atur data gempa yang ingin dianalisis.")
 
@@ -552,10 +537,7 @@ dff = df[
 
 wilayah_top = dff["wilayah"].value_counts()
 
-
-# ================================================================
-# HALAMAN: BERANDA
-# ================================================================
+#HALAMAN: BERANDA
 def beranda():
     st.markdown(
         """
@@ -577,10 +559,8 @@ def beranda():
         """,
         unsafe_allow_html=True,
     )
-
-    # ================================================================
-    # 5. KPI
-    # ================================================================
+    
+    #5. KPI
     st.markdown(
         '<div class="section-kicker">At a glance</div>'
         '<div class="section-heading">Ringkasan Aktivitas Gempa</div>',
@@ -635,9 +615,7 @@ def beranda():
 
     st.write("")
 
-    # ================================================================
-    # 8. INSIGHT DAN REKOMENDASI
-    # ================================================================
+    #8. INSIGHT DAN REKOMENDASI
     st.markdown(
         '<div class="section-kicker">What the data tells us</div>'
         '<div class="section-heading">Insight & Rekomendasi</div>',
@@ -685,14 +663,9 @@ def beranda():
             unsafe_allow_html=True,
         )
 
-
-# ================================================================
-# HALAMAN: ANALISIS
-# ================================================================
+#HALAMAN: ANALISIS
 def analisis():
-    # ================================================================
-    # 6. VISUALISASI TREN DAN PERINGKAT WILAYAH
-    # ================================================================
+    #6. VISUALISASI TREN DAN PERINGKAT WILAYAH
     st.markdown(
         '<div class="section-kicker">Explore the patterns</div>'
         '<div class="section-heading">Analisis Aktivitas Seismik</div>'
@@ -777,11 +750,8 @@ def analisis():
     )
     fig.update_yaxes(autorange="reversed")
     st.plotly_chart(rapikan(fig), width="stretch")
-
-
-# ================================================================
-# HALAMAN: PETA
-# ================================================================
+    
+#HALAMAN: PETA
 def peta():
     st.subheader("🗺️ Peta Persebaran Gempa")
     mode = st.radio("Tampilan peta", ["Globe 3D", "Peta datar", "Heatmap"], horizontal=True)
@@ -836,10 +806,7 @@ def peta():
     with st.container(border=True):
         st.plotly_chart(rapikan(fig), width="stretch")
 
-
-# ================================================================
-# HALAMAN: DATA (PAGINATION 15 BARIS)
-# ================================================================
+#HALAMAN: DATA (PAGINATION 15 BARIS)
 PER_HALAMAN = 15
 
 
@@ -908,10 +875,7 @@ def data():
         "text/csv",
     )
 
-
-# ================================================================
-# HALAMAN: MITIGASI
-# ================================================================
+#HALAMAN: MITIGASI
 def mitigasi():
     st.subheader("🛟 Panduan Mitigasi Gempa")
     a, b, c = st.tabs(["Sebelum", "Saat gempa", "Sesudah"])
@@ -932,10 +896,7 @@ def mitigasi():
     )
     st.link_button("Buka situs BMKG", "https://www.bmkg.go.id")
 
-
-# ================================================================
-# ROUTING HALAMAN
-# ================================================================
+#ROUTING HALAMAN
 if menu.endswith("Mitigasi"):
     mitigasi()
 else:
@@ -948,9 +909,7 @@ else:
 
     {"Beranda": beranda, "Peta": peta, "Analisis": analisis, "Data": data}[menu.split(" ", 1)[1]]()
 
-# ================================================================
-# 10. FOOTER
-# ================================================================
+#10. FOOTER
 st.markdown("---")
 st.markdown(
     """
